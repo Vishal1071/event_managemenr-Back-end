@@ -11,8 +11,8 @@ router.post("/register", register);
 // LOGIN
 router.post("/login", login);
 
-// Get all User
-router.get("/getAllUser", verifyToken, getAllUsers);
+// Get all User (Admin only)
+router.get("/getAllUser", verifyToken, isAdmin, getAllUsers);
 
 // Get logged-in user's profile
 router.get("/profile", verifyToken, getProfile);
